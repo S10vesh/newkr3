@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Проекты - Портфолио</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../styles/styles.css">
+    <link rel="icon" href="../images/avtor.jpg" sizes="16x16" type="image/png">
+</head>
+
+<body class="page">
+    <a class="skip-link" href="#main">Перейти к основному содержимому</a>
+    
+    <div class="container-fluid p-0">
+        <!-- Хедер -->
+        <header class="gradient-bg text-white py-4">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-md-8 text-center text-md-start">
+                        <h1 class="display-6 fw-bold mb-2 section-title">Логинов М</h1>
+                        <p class="lead mb-0 opacity-85">Мои проекты</p>
+                    </div>
+                    <div class="col-md-4 text-center text-md-end">
+                        <div class="floating-card">
+                            <i class="bi bi-folder display-6 opacity-75"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Навигация -->
+        <nav class="nav navbar navbar-expand-lg navbar-dark bg-dark sticky-top" aria-label="Основная навигация">
+            <div class="container">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="../index.html">
+                                <i class="bi bi-house me-1"></i>Главная
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="projects.html">
+                                <i class="bi bi-folder me-1"></i>Проекты
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="diary.html">
+                                <i class="bi bi-journal me-1"></i>Дневник
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="contacts.html">
+                                <i class="bi bi-telephone me-1"></i>Контакты
+                            </a>
+                        </li>
+                    </ul>
+                    <div class="navbar-text">
+                        <small class="text-light opacity-75">ЭФБО-14-24</small>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <main id="main" class="main">
+            <div class="container my-5">
+                <!-- Заголовок и фильтры -->
+                <section class="mb-5">
+                    <div class="row align-items-center">
+                        <div class="col-md-6">
+                            <h2 class="text-primary mb-0 section-title">
+                                <i class="bi bi-folder-fill me-2"></i>Мои проекты
+                            </h2>
+                        </div>
+                        <div class="col-md-6 text-md-end">
+                            <div class="btn-group" role="group">
+                                <button type="button" class="btn btn-outline-primary active button" data-filter="all">Все</button>
+                                <button type="button" class="btn btn-outline-primary button" data-filter="html">HTML</button>
+                                <button type="button" class="btn btn-outline-primary button" data-filter="js">JS</button>
+                                <button type="button" class="btn btn-outline-primary button" data-filter="react">React</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Сетка проектов -->
+                <section class="mb-5 projects-preview">
+                    <div class="projects-area">
+                        <div class="projects-preview__grid projects-list">
+                            <!-- Проект 1 -->
+                            <article class="project-item" data-category="html">
+                                <div class="card h-100 project-card border-0 shadow-sm">
+                                    <!-- Простое изображение с фиксированными размерами -->
+                                    <img src="../images/diploma.jpg" 
+                                         class="card-img-top project-image" 
+                                         alt="Личный сайт - адаптивное портфолио на HTML, CSS и Bootstrap"
+                                         width="300" height="200"
+                                         loading="lazy"
+                                         style="height: 200px; object-fit: cover;">
+                                    <div class="card-body d-flex flex-column">
+                                        <h3 class="card-title text-primary project-card__title">Личный сайт</h3>
+                                        <p class="card-text text-muted flex-grow-1 project-card__description">
+                                            Сайт-портфолио на HTML, CSS и Bootstrap с адаптивным дизайном и современной стилистикой.
+                                        </p>
+                                        <div class="mb-3">
+                                            <span class="badge bg-primary">HTML</span>
+                                            <span class="badge bg-primary">CSS</span>
+                                            <span class="badge bg-primary">Bootstrap</span>
+                                        </div>
+                                        <div class="mt-auto">
+                                            <button class="btn btn-primary btn-sm me-2 button" data-bs-toggle="modal" data-bs-target="#projectModal1">
+                                                <i class="bi bi-eye me-1"></i>Подробнее
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <!-- Проект 2 -->
+                            <article class="project-item" data-category="js">
+                                <div class="card h-100 project-card border-0 shadow-sm">
+                                    <!-- Простое изображение с фиксированными размерами -->
+                                    <img src="../images/unnamed.png" 
+                                         class="card-img-top project-image" 
+                                         alt="Todo приложение - управление задачами на JavaScript с LocalStorage"
+                                         width="300" height="200"
+                                         loading="lazy"
+                                         style="height: 200px; object-fit: cover;">
+                                    <div class="card-body d-flex flex-column">
+                                        <h3 class="card-title text-primary project-card__title">Todo приложение</h3>
+                                        <p class="card-text text-muted flex-grow-1 project-card__description">
+                                            Приложение для управления задачами с использованием JavaScript, LocalStorage и современного UI.
+                                        </p>
+                                        <div class="mb-3">
+                                            <span class="badge bg-success">JavaScript</span>
+                                            <span class="badge bg-success">LocalStorage</span>
+                                            <span class="badge bg-success">CSS3</span>
+                                        </div>
+                                        <div class="mt-auto">
+                                            <button class="btn btn-primary btn-sm me-2 button" data-bs-toggle="modal" data-bs-target="#projectModal2">
+                                                <i class="bi bi-eye me-1"></i>Подробнее
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <!-- Проект 3 -->
+                            <article class="project-item" data-category="react">
+                                <div class="card h-100 project-card border-0 shadow-sm">
+                                    <!-- Простое изображение с фиксированными размерами -->
+                                    <img src="../images/online-shopping.jpg" 
+                                         class="card-img-top project-image" 
+                                         alt="Интернет магазин - прототип с корзиной товаров и фильтрацией на React"
+                                         width="300" height="200"
+                                         loading="lazy"
+                                         style="height: 200px; object-fit: cover;">
+                                    <div class="card-body d-flex flex-column">
+                                        <h3 class="card-title text-primary project-card__title">Сайт интернет магазин</h3>
+                                        <p class="card-text text-muted flex-grow-1 project-card__description">
+                                            Прототип интернет-магазина с корзиной товаров, фильтрацией и адаптивным дизайном.
+                                        </p>
+                                        <div class="mb-3">
+                                            <span class="badge bg-info">React</span>
+                                            <span class="badge bg-info">API</span>
+                                            <span class="badge bg-info">Bootstrap</span>
+                                        </div>
+                                        <div class="mt-auto">
+                                            <button class="btn btn-primary btn-sm me-2 button" data-bs-toggle="modal" data-bs-target="#projectModal3">
+                                                <i class="bi bi-eye me-1"></i>Подробнее
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Футер -->
+        <footer class="footer bg-dark text-white py-4">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-md-6">
+                        <p class="mb-0 text-light opacity-75">&copy; 2025 Портфолио студента. Все права защищены.</p>
+                    </div>
+                    <div class="col-md-6 text-md-end">
+                        <a href="contacts.html" class="text-white text-decoration-none me-3 nav__link">Контакты</a>
+                        <a href="#" class="text-white text-decoration-none nav__link">Политика конфиденциальности</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Модальные окна для проектов -->
+    <!-- Модальное окно для проекта 1 -->
+    <div class="modal fade" id="projectModal1" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title section-title">Личный сайт</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- Простое изображение в модальном окне -->
+                    <img src="../images/diploma.jpg" 
+                         class="img-fluid rounded mb-3" 
+                         alt="Личный сайт - полнофункциональное портфолио"
+                         width="800" height="400"
+                         loading="lazy"
+                         style="height: 400px; object-fit: cover;">
+                    <p><strong>Описание:</strong> Полнофункциональный сайт-портфолио с адаптивным дизайном.</p>
+                    <p><strong>Технологии:</strong> HTML5, CSS3, Bootstrap 5, JavaScript</p>
+                    <p><strong>Особенности:</strong></p>
+                    <ul>
+                        <li>Адаптивная верстка</li>
+                        <li>Современная анимация</li>
+                        <li>Оптимизация для SEO</li>
+                    </ul>
+                    <div class="d-flex gap-2">
+                        <a href="#" class="btn btn-primary btn-sm button">
+                            <i class="bi bi-link me-1"></i>Демо
+                        </a>
+                        <a href="#" class="btn btn-outline-primary btn-sm button">
+                            <i class="bi bi-github me-1"></i>Исходный код
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="btn-group" role="group">
+    <button type="button" class="btn btn-outline-primary active button" data-filter="all">Все</button>
+    <!-- ... -->
+</div>
+    <!-- Модальное окно для проекта 2 -->
+    <div class="modal fade" id="projectModal2" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title section-title">Todo приложение</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="../images/unnamed.png" 
+                         class="img-fluid rounded mb-3" 
+                         alt="Todo приложение - управление задачами"
+                         width="800" height="400"
+                         loading="lazy"
+                         style="height: 400px; object-fit: cover;">
+                    <p><strong>Описание:</strong> Интерактивное приложение для управления задачами с возможностью добавления, редактирования и удаления.</p>
+                    <p><strong>Технологии:</strong> JavaScript, LocalStorage, CSS3, HTML5</p>
+                    <p><strong>Особенности:</strong></p>
+                    <ul>
+                        <li>Локальное сохранение данных</li>
+                        <li>Фильтрация задач</li>
+                        <li>Адаптивный интерфейс</li>
+                    </ul>
+                    <div class="d-flex gap-2">
+                        <a href="#" class="btn btn-primary btn-sm button">
+                            <i class="bi bi-link me-1"></i>Демо
+                        </a>
+                        <a href="#" class="btn btn-outline-primary btn-sm button">
+                            <i class="bi bi-github me-1"></i>Исходный код
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно для проекта 3 -->
+    <div class="modal fade" id="projectModal3" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title section-title">Сайт интернет магазин</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="../images/online-shopping.jpg" 
+                         class="img-fluid rounded mb-3" 
+                         alt="Интернет магазин - прототип с корзиной"
+                         width="800" height="400"
+                         loading="lazy"
+                         style="height: 400px; object-fit: cover;">
+                    <p><strong>Описание:</strong> Полнофункциональный прототип интернет-магазина с системой корзины и фильтрацией товаров.</p>
+                    <p><strong>Технологии:</strong> React, REST API, Bootstrap, JavaScript</p>
+                    <p><strong>Особенности:</strong></p>
+                    <ul>
+                        <li>Динамическая загрузка товаров</li>
+                        <li>Корзина покупок</li>
+                        <li>Поиск и фильтрация</li>
+                    </ul>
+                    <div class="d-flex gap-2">
+                        <a href="#" class="btn btn-primary btn-sm button">
+                            <i class="bi bi-link me-1"></i>Демо
+                        </a>
+                        <a href="#" class="btn btn-outline-primary btn-sm button">
+                            <i class="bi bi-github me-1"></i>Исходный код
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Фильтрация проектов
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterButtons = document.querySelectorAll('.btn-group .btn');
+            const projectItems = document.querySelectorAll('.project-item');
+
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Убираем активный класс у всех кнопок
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    // Добавляем активный класс текущей кнопке
+                    this.classList.add('active');
+                    
+                    const filter = this.getAttribute('data-filter');
+                    
+                    projectItems.forEach(item => {
+                        if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                            item.style.display = 'block';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

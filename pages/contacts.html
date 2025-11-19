@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Контакты - Портфолио</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../styles/styles.css">
+    <link rel="icon" href="../images/avtor.jpg" sizes="16x16" type="image/png">
+    <style>
+        .contact-card {
+            transition: all 0.3s ease;
+            border-left: 4px solid #667eea;
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15) !important;
+        }
+        
+        .form-control:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+        }
+        
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        /* Адаптивность для контактных иконок */
+        @media (max-width: 768px) {
+            .contact-icon {
+                width: 40px;
+                height: 40px;
+                margin-right: 12px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .contact-icon {
+                width: 36px;
+                height: 36px;
+                margin-right: 10px;
+            }
+            
+            .contact-item {
+                margin-bottom: 20px;
+            }
+        }
+
+        /* Контейнерные запросы для контактной формы */
+        @supports (container-type: inline-size) {
+            .form-area {
+                container-type: inline-size;
+                container-name: contact-form;
+            }
+
+            @container contact-form (max-width: 400px) {
+                .contact-icon {
+                    width: 32px;
+                    height: 32px;
+                }
+            }
+        }
+
+        /* Адаптивное изображение для призыва к действию */
+        .cta-image {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .cta-image {
+                width: 60px;
+                height: 60px;
+            }
+        }
+
+        /* Стили для доступности */
+        .btn:focus,
+        .form-control:focus,
+        .form-check-input:focus {
+            outline: 3px solid #0066cc;
+            outline-offset: 2px;
+        }
+
+        .required-field::after {
+            content: " *";
+            color: #dc3545;
+        }
+
+        .error-message {
+            color: #dc3545;
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+        }
+    </style>
+</head>
+
+<body class="page">
+    <a class="skip-link" href="#main">Перейти к основному содержимому</a>
+    
+    <div class="container-fluid p-0">
+        <!-- Хедер -->
+        <header class="gradient-bg text-white py-4" role="banner">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-md-8 text-center text-md-start">
+                        <h1 class="display-6 fw-bold mb-2 section-title">Логинов М</h1>
+                        <p class="lead mb-0 opacity-85">Свяжитесь со мной</p>
+                    </div>
+                    <div class="col-md-4 text-center text-md-end">
+                        <div class="floating-card">
+                            <i class="bi bi-telephone display-6 opacity-75" aria-hidden="true"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Навигация -->
+        <nav class="nav navbar navbar-expand-lg navbar-dark bg-dark sticky-top" aria-label="Основная навигация">
+            <div class="container">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" 
+                        aria-expanded="false" aria-controls="navbarNav" aria-label="Переключить навигацию">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="../index.html">
+                                <i class="bi bi-house me-1" aria-hidden="true"></i>Главная
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="projects.html">
+                                <i class="bi bi-folder me-1" aria-hidden="true"></i>Проекты
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="diary.html">
+                                <i class="bi bi-journal me-1" aria-hidden="true"></i>Дневник
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="contacts.html" aria-current="page">
+                                <i class="bi bi-telephone me-1" aria-hidden="true"></i>Контакты
+                            </a>
+                        </li>
+                    </ul>
+                    <div class="navbar-text">
+                        <small class="text-light opacity-75">ЭФБО-14-24</small>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <main id="main" class="main">
+            <div class="container my-5">
+                <!-- Заголовок -->
+                <section class="mb-5" aria-labelledby="page-title">
+                    <div class="row">
+                        <div class="col-12 text-center">
+                            <h2 id="page-title" class="text-primary mb-3 section-title">
+                                <i class="bi bi-chat-dots me-2" aria-hidden="true"></i>Свяжитесь со мной
+                            </h2>
+                            <p class="lead text-muted mb-0 hero__greeting">
+                                Готов к сотрудничеству и новым проектам. Оставьте сообщение!
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="row justify-content-center form-area">
+                    <!-- Левая колонка - Контактная форма -->
+                    <div class="col-lg-7 mb-4">
+                        <div class="card shadow-sm border-0 h-100 contact-card">
+                            <div class="card-header bg-light py-3">
+                                <h3 class="card-title h5 mb-0 section-title">
+                                    <i class="bi bi-envelope text-primary me-2" aria-hidden="true"></i>
+                                    Отправить сообщение
+                                </h3>
+                            </div>
+                            <div class="card-body p-4">
+                                <form id="contactForm" novalidate aria-labelledby="form-title">
+                                    <h4 id="form-title" class="visually-hidden">Форма обратной связи</h4>
+                                    
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label for="name" class="form-label required-field">Имя</label>
+                                            <input type="text" class="form-control" id="name" name="name" required 
+                                                   aria-required="true" aria-describedby="name-help name-error">
+                                            <div id="name-error" class="error-message" role="alert" aria-live="polite"></div>
+                                            <small id="name-help" class="form-text text-muted">Введите ваше полное имя</small>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="email" class="form-label required-field">Email</label>
+                                            <input type="email" class="form-control" id="email" name="email" required
+                                                   aria-required="true" aria-describedby="email-help email-error">
+                                            <div id="email-error" class="error-message" role="alert" aria-live="polite"></div>
+                                            <small id="email-help" class="form-text text-muted">Введите действующий email адрес</small>
+                                        </div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="subject" class="form-label">Тема сообщения</label>
+                                        <input type="text" class="form-control" id="subject" name="subject" 
+                                               placeholder="О чем вы хотите поговорить?" aria-describedby="subject-help">
+                                        <small id="subject-help" class="form-text text-muted">Укажите тему вашего сообщения</small>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="message" class="form-label required-field">Сообщение</label>
+                                        <textarea class="form-control" id="message" name="message" rows="5" required 
+                                                  aria-required="true" placeholder="Расскажите о вашем проекте или задайте вопрос..."
+                                                  aria-describedby="message-help message-error"></textarea>
+                                        <div id="message-error" class="error-message" role="alert" aria-live="polite"></div>
+                                        <small id="message-help" class="form-text text-muted">Опишите подробно ваш вопрос или предложение</small>
+                                    </div>
+                                    <div class="mb-3 form-check">
+                                        <input type="checkbox" class="form-check-input" id="consent" name="consent" required
+                                               aria-required="true" aria-describedby="consent-error">
+                                        <label class="form-check-label" for="consent">
+                                            Я согласен на обработку персональных данных
+                                        </label>
+                                        <div id="consent-error" class="error-message" role="alert" aria-live="polite"></div>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary btn-lg w-100 button">
+                                        <i class="bi bi-send me-2" aria-hidden="true"></i>Отправить сообщение
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Правая колонка - Контактная информация -->
+                    <div class="col-lg-5 mb-4">
+                        <!-- Контактные данные -->
+                        <div class="card shadow-sm border-0 mb-4 contact-card">
+                            <div class="card-header bg-light py-3">
+                                <h3 class="card-title h5 mb-0 section-title">
+                                    <i class="bi bi-info-circle text-primary me-2" aria-hidden="true"></i>
+                                    Мои контакты
+                                </h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="contact-item">
+                                    <div class="contact-icon" aria-hidden="true">
+                                        <i class="bi bi-envelope text-white"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="h6 mb-1 text-primary">Email</h4>
+                                        <a href="mailto:student@edu.mirea.ru" class="text-decoration-none nav__link">student@edu.mirea.ru</a>
+                                    </div>
+                                </div>
+                                
+                                <div class="contact-item">
+                                    <div class="contact-icon" aria-hidden="true">
+                                        <i class="bi bi-telephone text-white"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="h6 mb-1 text-primary">Телефон</h4>
+                                        <a href="tel:+79999999999" class="text-decoration-none nav__link">+7 (999) 999-99-99</a>
+                                    </div>
+                                </div>
+                                
+                                <div class="contact-item">
+                                    <div class="contact-icon" aria-hidden="true">
+                                        <i class="bi bi-github text-white"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="h6 mb-1 text-primary">GitHub</h4>
+                                        <a href="https://github.com/s10vesh" class="text-decoration-none nav__link" 
+                                           target="_blank" rel="noopener noreferrer">github.com/s10vesh</a>
+                                    </div>
+                                </div>
+                                
+                                <div class="contact-item">
+                                    <div class="contact-icon" aria-hidden="true">
+                                        <i class="bi bi-geo-alt text-white"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="h6 mb-1 text-primary">Местоположение</h4>
+                                        <span class="text-muted">Москва, Россия</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Социальные сети -->
+                        <div class="card shadow-sm border-0 contact-card">
+                            <div class="card-header bg-light py-3">
+                                <h3 class="card-title h5 mb-0 section-title">
+                                    <i class="bi bi-share text-primary me-2" aria-hidden="true"></i>
+                                    Социальные сети
+                                </h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="row g-2">
+                                    <div class="col-6">
+                                        <a href="#" class="btn btn-outline-primary w-100 mb-2 button nav__link" 
+                                           aria-label="Перейти в Telegram">
+                                            <i class="bi bi-telegram me-1" aria-hidden="true"></i>Telegram
+                                        </a>
+                                    </div>
+                                    <div class="col-6">
+                                        <a href="#" class="btn btn-outline-primary w-100 mb-2 button nav__link"
+                                           aria-label="Перейти в ВКонтакте">
+                                            <i class="bi bi-vk me-1" aria-hidden="true"></i>VK
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Футер -->
+        <footer class="footer bg-dark text-white py-4" role="contentinfo">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-md-6">
+                        <p class="mb-0 text-light opacity-75">&copy; 2025 Портфолио студента. Все права защищены.</p>
+                    </div>
+                    <div class="col-md-6 text-md-end">
+                        <a href="contacts.html" class="text-white text-decoration-none me-3 nav__link">Контакты</a>
+                        <a href="#" class="text-white text-decoration-none nav__link">Политика конфиденциальности</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Модальное окно успешной отправки -->
+    <div class="modal fade" id="successModal" tabindex="-1" role="dialog" aria-labelledby="successModalTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h5 id="successModalTitle" class="modal-title section-title">Успешная отправка</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+                </div>
+                <div class="modal-body text-center py-4">
+                    <i class="bi bi-check-circle-fill text-success display-1 mb-3" aria-hidden="true"></i>
+                    <h4 class="modal-title text-primary mb-3 section-title">Сообщение отправлено!</h4>
+                    <p class="text-muted">Спасибо за ваше сообщение. Я свяжусь с вами в ближайшее время.</p>
+                </div>
+                <div class="modal-footer border-0 justify-content-center">
+                    <button type="button" class="btn btn-primary button" data-bs-dismiss="modal">Отлично</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('contactForm');
+            const successModal = new bootstrap.Modal(document.getElementById('successModal'));
+            
+            // Функция для показа ошибок
+            function showError(fieldId, message) {
+                const errorElement = document.getElementById(fieldId + '-error');
+                const field = document.getElementById(fieldId);
+                
+                if (errorElement && field) {
+                    errorElement.textContent = message;
+                    field.setAttribute('aria-invalid', 'true');
+                    field.classList.add('is-invalid');
+                }
+            }
+            
+            // Функция для очистки ошибок
+            function clearError(fieldId) {
+                const errorElement = document.getElementById(fieldId + '-error');
+                const field = document.getElementById(fieldId);
+                
+                if (errorElement && field) {
+                    errorElement.textContent = '';
+                    field.setAttribute('aria-invalid', 'false');
+                    field.classList.remove('is-invalid');
+                }
+            }
+            
+            // Валидация формы
+            function validateForm() {
+                let isValid = true;
+                
+                // Валидация имени
+                const name = document.getElementById('name').value.trim();
+                if (!name) {
+                    showError('name', 'Пожалуйста, введите ваше имя');
+                    isValid = false;
+                } else {
+                    clearError('name');
+                }
+                
+                // Валидация email
+                const email = document.getElementById('email').value.trim();
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!email) {
+                    showError('email', 'Пожалуйста, введите email');
+                    isValid = false;
+                } else if (!emailRegex.test(email)) {
+                    showError('email', 'Пожалуйста, введите корректный email');
+                    isValid = false;
+                } else {
+                    clearError('email');
+                }
+                
+                // Валидация сообщения
+                const message = document.getElementById('message').value.trim();
+                if (!message) {
+                    showError('message', 'Пожалуйста, введите ваше сообщение');
+                    isValid = false;
+                } else {
+                    clearError('message');
+                }
+                
+                // Валидация согласия
+                const consent = document.getElementById('consent').checked;
+                if (!consent) {
+                    showError('consent', 'Необходимо ваше согласие');
+                    isValid = false;
+                } else {
+                    clearError('consent');
+                }
+                
+                return isValid;
+            }
+            
+            form.addEventListener('submit', function(event) {
+                event.preventDefault();
+                event.stopPropagation();
+                
+                if (validateForm()) {
+                    // Симуляция отправки формы
+                    setTimeout(() => {
+                        successModal.show();
+                        form.reset();
+                        form.classList.remove('was-validated');
+                        
+                        // Очищаем все ошибки
+                        ['name', 'email', 'message', 'consent'].forEach(clearError);
+                    }, 500);
+                } else {
+                    form.classList.add('was-validated');
+                }
+            }, false);
+            
+            // Очистка ошибок при вводе
+            ['name', 'email', 'message'].forEach(fieldId => {
+                const field = document.getElementById(fieldId);
+                if (field) {
+                    field.addEventListener('input', () => clearError(fieldId));
+                }
+            });
+            
+            const consentField = document.getElementById('consent');
+            if (consentField) {
+                consentField.addEventListener('change', () => clearError('consent'));
+            }
+        });
+    </script>
+</body>
+</html>
